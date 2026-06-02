@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Code2, PenTool, BrainCircuit } from 'lucide-react';
+import profileImg from '../assets/profile.png';
 
 const About = () => {
   return (
@@ -31,8 +32,12 @@ const About = () => {
           >
             <div className="relative w-full aspect-[4/5] rounded-[2rem] overflow-hidden glass-card p-2 group hover:shadow-[0_20px_50px_rgba(16,185,129,0.1)] transition-shadow duration-500">
               <div className="w-full h-full bg-[var(--color-secondary)] rounded-[1.5rem] relative overflow-hidden">
-                <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')] bg-cover bg-center opacity-40 mix-blend-overlay group-hover:scale-110 transition-transform duration-700"></div>
-                <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-background)] via-transparent to-transparent opacity-80"></div>
+                <img 
+                  src={profileImg} 
+                  alt="Amritpal Singh" 
+                  className="absolute inset-0 w-full h-full object-cover object-[center_20%] opacity-85 group-hover:opacity-100 group-hover:scale-[1.03] transition-all duration-700" 
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-background)] via-transparent to-transparent opacity-85 pointer-events-none"></div>
               </div>
             </div>
             

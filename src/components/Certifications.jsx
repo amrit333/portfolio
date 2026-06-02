@@ -1,7 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ShieldCheck, ExternalLink, Calendar, Server, Award, Cloud, Lock } from 'lucide-react';
+import { ShieldCheck, ExternalLink, Calendar } from 'lucide-react';
 import awsCertImg from '../assets/images/aws-cloud-practitioner-2024.png';
+import jpMorganCertImg from '../assets/images/jpmorgan-forage-2026.png';
 
 const certifications = [
   {
@@ -21,32 +22,25 @@ const certifications = [
     credentialUrl: 'https://drive.google.com/file/d/19lXZx3M7VHPxQZX4-yO3V9RILyUHcXjH/view?usp=sharing'
   },
   {
-    id: 'aws-solutions-architect',
-    title: 'AWS Solutions Architect Associate',
-    subtitle: 'Amazon Web Services Certification',
-    description: 'Advanced certification focusing on the design of cost-optimized, fault-tolerant, and highly available systems on AWS.',
-    status: 'In Progress / Planned',
-    isActive: false,
+    id: 'jpmorgan-forage-2026',
+    title: 'Software Engineering Job Simulation',
+    subtitle: 'JPMorgan Chase & Co. | Forage | 2026',
+    description: 'Completed practical software engineering tasks simulating real-world financial technology workflows. Implemented Apache Kafka consumers, REST API integrations, and database operations using Spring Boot and Java. Built transaction processing workflows with validation, persistence, and incentive calculation features.',
+    date: 'June 1, 2026',
+    status: 'Verified Credential',
+    isActive: true,
+    image: jpMorganCertImg,
+    accentColor: '#0A4595',
+    accentGlow: 'rgba(10, 69, 149, 0.18)',
+    accentHover: 'rgba(10, 69, 149, 0.30)',
     skills: [
-      'Resilient Architectures',
-      'High-Performance Architectures',
-      'Secure Applications & Architectures',
-      'Cost-Optimized Architectures'
-    ]
-  },
-  {
-    id: 'aws-developer-associate',
-    title: 'AWS Developer Associate',
-    subtitle: 'Amazon Web Services Certification',
-    description: 'Focuses on developing, deploying, and debugging cloud-based applications using AWS core services.',
-    status: 'Planned',
-    isActive: false,
-    skills: [
-      'Deployment & CI/CD',
-      'Security & IAM Integration',
-      'Development with AWS SDKs',
-      'Refactoring & Monitoring'
-    ]
+      'Apache Kafka & Event Streaming',
+      'Spring Boot & Java',
+      'REST API Integration',
+      'JPA / Hibernate & H2 Database',
+      'Microservice Communication'
+    ],
+    credentialUrl: 'https://drive.google.com/file/d/1_YcD4zS5TtWxqF19PAL8InnKyvif5uKW/view'
   }
 ];
 
@@ -99,6 +93,7 @@ const Certifications = () => {
       {/* Decorative Orbs */}
       <div className="absolute top-[30%] right-[10%] w-[500px] h-[500px] bg-[#FF9900]/5 rounded-full blur-[150px] pointer-events-none animate-pulse-slow"></div>
       <div className="absolute bottom-[20%] left-[-10%] w-[600px] h-[600px] bg-[var(--color-emerald)]/5 rounded-full blur-[150px] pointer-events-none"></div>
+      <div className="absolute top-[60%] left-[40%] w-[400px] h-[400px] bg-[#0A4595]/5 rounded-full blur-[120px] pointer-events-none"></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
@@ -120,6 +115,9 @@ const Certifications = () => {
         {/* Certifications Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
           {certifications.map((cert, idx) => {
+            const accent = cert.accentColor || '#FF9900';
+            const accentGlow = cert.accentGlow || 'rgba(255,153,0,0.15)';
+            const accentHover = cert.accentHover || 'rgba(255,153,0,0.30)';
             if (cert.isActive) {
               return (
                 <motion.div
@@ -128,7 +126,19 @@ const Certifications = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: idx * 0.1, duration: 0.6 }}
-                  className="lg:col-span-2 glass-card rounded-[2rem] p-8 group transition-all duration-500 hover:shadow-[0_20px_50px_rgba(255,153,0,0.15)] hover:border-[#FF9900]/30 border border-white/5 relative flex flex-col lg:flex-row gap-8"
+                  className="lg:col-span-2 glass-card rounded-[2rem] p-8 group transition-all duration-500 border border-white/5 relative flex flex-col lg:flex-row gap-8"
+                  style={{
+                    '--cert-accent': accent,
+                    '--cert-glow': accentGlow,
+                  }}
+                  onMouseEnter={e => {
+                    e.currentTarget.style.boxShadow = `0 20px 50px ${accentGlow}`;
+                    e.currentTarget.style.borderColor = `${accent}4D`;
+                  }}
+                  onMouseLeave={e => {
+                    e.currentTarget.style.boxShadow = '';
+                    e.currentTarget.style.borderColor = '';
+                  }}
                 >
                   {/* Left Side: Thumbnail Preview */}
                   <div className="lg:w-1/2 flex flex-col justify-center items-center">
@@ -145,7 +155,10 @@ const Certifications = () => {
                         loading="lazy"
                       />
                       <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity duration-300 backdrop-blur-[2px]">
-                        <span className="bg-[#FF9900] text-white px-4 py-2 rounded-full text-sm font-semibold flex items-center gap-2 shadow-lg scale-90 group-hover:scale-100 transition-all duration-300">
+                        <span
+                          className="text-white px-4 py-2 rounded-full text-sm font-semibold flex items-center gap-2 shadow-lg scale-90 group-hover:scale-100 transition-all duration-300"
+                          style={{ background: accent }}
+                        >
                           View Full Certificate <ExternalLink size={16} />
                         </span>
                       </div>
@@ -162,7 +175,15 @@ const Certifications = () => {
                       
                       {/* Badge / Status row */}
                       <div className="flex flex-wrap items-center gap-3">
-                        <span className="inline-flex items-center gap-1 px-3 py-1 bg-[#FF9900]/10 text-[#FF9900] rounded-full text-xs font-semibold border border-[#FF9900]/20 shadow-[0_0_15px_rgba(255,153,0,0.1)]">
+                        <span
+                          className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold border"
+                          style={{
+                            backgroundColor: `${accent}1A`,
+                            color: accent,
+                            borderColor: `${accent}33`,
+                            boxShadow: `0 0 15px ${accentGlow}`
+                          }}
+                        >
                           <ShieldCheck size={14} />
                           {cert.status}
                         </span>
@@ -174,7 +195,12 @@ const Certifications = () => {
 
                       {/* Title & Subtitle */}
                       <div>
-                        <h4 className="text-2xl font-bold text-white group-hover:text-[#FF9900] transition-colors leading-tight flex items-center gap-2.5">
+                        <h4
+                          className="text-2xl font-bold text-white transition-colors leading-tight flex items-center gap-2.5"
+                          style={{ '--tw-text-opacity': 1 }}
+                          onMouseEnter={e => e.currentTarget.style.color = accent}
+                          onMouseLeave={e => e.currentTarget.style.color = ''}
+                        >
                           {cert.title}
                         </h4>
                         <p className="text-sm text-[var(--color-text-muted)] mt-1.5 font-medium">
@@ -210,73 +236,20 @@ const Certifications = () => {
                         href={cert.credentialUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="btn-primary w-full sm:w-auto px-6 py-3.5 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2 group relative overflow-hidden shadow-[0_0_20px_rgba(255,153,0,0.1)] border-white/10"
+                        className="btn-primary w-full sm:w-auto px-6 py-3.5 rounded-xl text-sm font-semibold inline-flex items-center justify-center gap-2 relative overflow-hidden"
                         style={{
-                          background: 'linear-gradient(135deg, #FF9900, #FF6600)',
-                          boxShadow: '0 0 20px rgba(255, 153, 0, 0.15)'
+                          background: cert.accentColor
+                            ? `linear-gradient(135deg, ${accent}, ${accent}CC)`
+                            : 'linear-gradient(135deg, #FF9900, #FF6600)',
+                          boxShadow: `0 0 20px ${accentGlow}`
                         }}
                       >
                         <span className="relative z-10 flex items-center gap-2">
                           View Certificate <ExternalLink size={16} />
                         </span>
-                        <div className="absolute inset-0 bg-gradient-to-r from-[#FF6600] to-[#E05300] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                       </a>
                     </div>
 
-                  </div>
-                </motion.div>
-              );
-            } else {
-              // Future/Planned Certifications
-              return (
-                <motion.div
-                  key={cert.id}
-                  initial={{ opacity: 0, y: 40 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: idx * 0.1, duration: 0.6 }}
-                  className="glass-card rounded-[2rem] p-8 group border border-white/5 transition-all duration-300 relative flex flex-col justify-between opacity-60 hover:opacity-85 hover:border-white/10"
-                >
-                  <div className="space-y-4">
-                    <div className="flex justify-between items-start">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/5 text-[var(--color-text-muted)] rounded-full text-xs font-medium border border-white/10">
-                        <Lock size={12} className="text-gray-500" />
-                        {cert.status}
-                      </span>
-                      <Award size={24} className="text-[var(--color-text-muted)] group-hover:text-white transition-colors" />
-                    </div>
-
-                    <div>
-                      <h4 className="text-xl font-bold text-white group-hover:text-[var(--color-silver)] transition-colors">
-                        {cert.title}
-                      </h4>
-                      <p className="text-xs text-[var(--color-text-muted)] mt-1">
-                        {cert.subtitle}
-                      </p>
-                    </div>
-
-                    <p className="text-[var(--color-text-muted)] text-sm leading-relaxed font-light">
-                      {cert.description}
-                    </p>
-
-                    <div className="space-y-2 pt-2">
-                      <p className="text-xs font-semibold text-[var(--color-text-muted)] uppercase tracking-wider">Planned Topics</p>
-                      <div className="flex flex-wrap gap-1.5">
-                        {cert.skills.map((skill, sIdx) => (
-                          <span 
-                            key={sIdx}
-                            className="text-[11px] font-medium px-2 py-0.5 bg-white/[0.01] text-[var(--color-text-muted)] rounded-full border border-white/[0.03]"
-                          >
-                            {skill}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="mt-8 pt-4 border-t border-white/[0.03] flex items-center justify-between text-xs text-[var(--color-text-muted)] font-light">
-                    <span>AWS Certification Path</span>
-                    <Cloud size={16} />
                   </div>
                 </motion.div>
               );
