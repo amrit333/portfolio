@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ExternalLink, PlayCircle } from 'lucide-react';
+import { ExternalLink, PlayCircle, Image as ImageIcon } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
 
 const projects = [
@@ -12,6 +12,18 @@ const projects = [
     links: [
       { type: 'github', url: '#' },
       { type: 'demo', url: 'https://fin-shield-real-time-financial-frau.vercel.app/' }
+    ]
+  },
+  {
+    title: 'HireFlow AI: Career Management Platform',
+    tagline: 'AI-Powered Job Application & Career Management Platform',
+    description: 'Designed the product spec and frontend architecture for a SaaS platform that helps job seekers track applications, generate AI outreach emails, get resume-match scoring, and manage follow-ups.',
+    tech: ['Next.js', 'Spring Boot', 'MongoDB', 'AI Integration'],
+    result: '9+ core modules, 3 AI workflows (resume match, email drafting, prep), & WCAG 2.2 AA UI.',
+    links: [
+      { type: 'github', url: '#', label: 'GitHub Repository' },
+      { type: 'demo', url: '#', label: 'Live Demo' },
+      { type: 'screenshot', url: '#', label: 'Architecture & UI Screenshots' }
     ]
   },
   {
@@ -87,9 +99,18 @@ const Projects = () => {
                 </h3>
                 <div className="flex gap-4">
                   {project.links.map((link, lidx) => (
-                    <a key={lidx} href={link.url} className="text-[var(--color-text-muted)] hover:text-white transition-colors hover:scale-110 transform">
+                    <a 
+                      key={lidx} 
+                      href={link.url} 
+                      target={link.url !== '#' ? '_blank' : undefined} 
+                      rel={link.url !== '#' ? 'noopener noreferrer' : undefined}
+                      title={link.label || (link.type === 'github' ? 'GitHub Repository' : link.type === 'demo' ? 'Live Demo' : link.type === 'video' ? 'Video Demo' : 'Screenshots')}
+                      aria-label={link.label || link.type}
+                      className="text-[var(--color-text-muted)] hover:text-white transition-colors hover:scale-110 transform"
+                    >
                       {link.type === 'github' && <FaGithub size={22} />}
                       {link.type === 'demo' && <ExternalLink size={22} />}
+                      {link.type === 'screenshot' && <ImageIcon size={22} />}
                       {link.type === 'video' && <PlayCircle size={22} />}
                     </a>
                   ))}
